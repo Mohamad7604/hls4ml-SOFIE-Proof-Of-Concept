@@ -1,0 +1,67 @@
+Backend: Vivado
+ClockPeriod: 5
+ClockUncertainty: 12.5%
+HLSConfig:
+  LayerName:
+    fc1:
+      Precision:
+        bias: auto
+        result: auto
+        weight: auto
+      Trace: false
+    fc1_relu:
+      Precision:
+        result: auto
+      Trace: false
+    fc2:
+      Precision:
+        bias: auto
+        result: auto
+        weight: auto
+      Trace: false
+    fc2_relu:
+      Precision:
+        result: auto
+      Trace: false
+    input_layer_1:
+      Precision:
+        result: auto
+      Trace: false
+    output:
+      Precision:
+        bias: auto
+        result: auto
+        weight: auto
+      Trace: false
+    output_sigmoid:
+      Precision:
+        result: auto
+      Trace: false
+  Model:
+    BitExact: null
+    BramFactor: 1000000000
+    Precision:
+      default: fixed<16,6>
+    ReuseFactor: 1
+    Strategy: Latency
+    TraceOutput: false
+IOType: io_parallel
+InputData: null
+InputShapes:
+  input_layer_1:
+  - 10
+KerasModel: !keras_model 'hls_output_prj/keras_model.keras'
+OutputDir: hls_output_prj
+OutputPredictions: null
+OutputShapes:
+  layer7_out:
+  - 1
+Part: xcvu13p-flga2577-2-e
+ProjectName: myproject
+Stamp: 46f55d4c
+Version: 1.0.0
+WriterConfig:
+  Namespace: null
+  TBOutputStream: both
+  WriteTar: false
+  WriteWeightsTxt: true
